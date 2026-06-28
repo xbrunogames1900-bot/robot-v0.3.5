@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robot Adventure - Definições</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body {
+            background: linear-gradient(135deg, #1e1e2f, #111119); color: #f5f5fa;
+            min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px;
+        }
+        .settings-container {
+            width: 100%; max-width: 400px; background: rgba(30, 30, 47, 0.9);
+            padding: 30px; border-radius: 12px; border: 1px solid #00ffcc;
+            box-shadow: 0 0 20px rgba(0, 255, 204, 0.15);
+        }
+        h2 { text-align: center; color: #00ffcc; margin-bottom: 25px; text-shadow: 0 0 10px rgba(0,255,204,0.2); }
+        
+        .setting-row {
+            display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;
+        }
+        label { font-size: 1.1rem; color: #fff; font-weight: 500; }
+        
+        /* Controlo de Volume Slide */
+        input[type="range"] {
+            width: 150px; accent-color: #00ffcc; cursor: pointer;
+        }
+
+        /* Interruptor Toggle (Liga/Desliga) */
+        .switch {
+            position: relative; display: inline-block; width: 50px; height: 26px;
+        }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider {
+            position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #444; transition: .4s; border-radius: 34px;
+        }
+        .slider:before {
+            position: absolute; content: ""; height: 18px; width: 18px; left: 4px; bottom: 4px;
+            background-color: white; transition: .4s; border-radius: 50%;
+        }
+        input:checked + .slider { background-color: #00ffcc; }
+        input:checked + .slider:before { transform: translateX(24px); }
+
+        .btn-salvar {
+            width: 100%; padding: 12px; background: #00ffcc; color: #111119;
+            border: none; border-radius: 6px; font-weight: bold; font-size: 1rem;
+            cursor: pointer; box-shadow: 0 0 10px rgba(0, 255, 204, 0.2); transition: 0.2s;
+        }
+        .btn-salvar:hover { background: #00cc66; box-shadow: 0 0 15px #00cc66; }
+
+        .btn-voltar { margin-top: 20px; color: #aaa; text-decoration: none; font-size: 0.9rem; }
+        .btn-voltar:hover { color: #fff; }
+    </style>
+</head>
+<body>
+
+    <div class="settings-container">
+        <h2>⚙️ Definições do Jogo</h2>
+        
+        <div class="setting-row">
+            <label for="volume-musica">🎵 Volume da Música</label>
+            <input type="range" id="volume-musica" min="0" max="100" value="80">
+        </div>
+
+        <div class="setting-row">
+            <label>🔊 Efeitos Sonoros</label>
+            <label class="switch">
+                <input type="checkbox" id="chk-efeitos" checked>
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <div class="setting-row">
+            <label>⚡ Modo Desempenho</label>
+            <label class="switch">
+                <input type="checkbox" id="chk-performance">
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <button class="btn-salvar" id="btn-gravar">Guardar Alterações</button>
+    </div>
+
+    <a href="index.html" class="btn-voltar">⬅ Voltar ao Menu Principal</a>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // Ir buscar as definições atuais guardadas na máquina local (se não existirem, assume valores padrão)
+            const volumeSalvo = localStorage.getItem("config_volume") || 80;
+            const somSalvo = localStorage.getItem("config_som") !== "false"; // Padrão: true
+            const performanceSalva = localStorage.getItem("config_performance") === "true"; // Padrão: false
+
+            // Aplicar os valores visuais nos inputs assim que a página abre
+            const inputVolume = document.getElementById("volume-musica");
+            const chkSom = document.getElementById("chk-efeitos");
+            const chkPerf = document.getElementById("chk-performance");
+
+            inputVolume.value = volumeSalvo;
+            chkSom.checked = somSalvo;
+            chkPerf.checked = performanceSalva;
+
+            // Guardar as novas alterações ao clicar no botão
+            document.getElementById("btn-gravar").addEventListener("click", function() {
+                localStorage.setItem("config_volume", inputVolume.value);
+                localStorage.setItem("config_som", chkSom.checked);
+                localStorage.setItem("config_performance", chkPerf.checked);
+
+                alert("Definições guardadas com sucesso! ⚙️✅");
+            });
+        });
+    </script>
+
+  <audio id="musica-global" src="audio/morningmood.mp3" loop></audio>
+  
+</body>
+</html>

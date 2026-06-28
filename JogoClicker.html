@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robot Adventure - Mini-Jogo</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body {
+            background: linear-gradient(135deg, #1e1e2f, #111119); color: #f5f5fa;
+            height: 100vh; display: flex; flex-direction: column; align-items: center;
+            justify-content: flex-start; overflow: hidden; padding: 20px;
+        }
+        .game-header {
+            display: flex; justify-content: space-between; width: 100%; max-width: 600px;
+            background: rgba(30, 30, 47, 0.8); padding: 15px 25px; border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1); margin-bottom: 20px;
+        }
+        .info-box { font-size: 1.1rem; font-weight: bold; color: #00ffcc; text-shadow: 0 0 5px rgba(0, 255, 204, 0.3); }
+        .timer-container { width: 100%; max-width: 600px; height: 10px; background: rgba(255, 255, 255, 0.1); border-radius: 5px; margin-bottom: 30px; overflow: hidden; }
+        .timer-bar { width: 100%; height: 100%; background: linear-gradient(90deg, #ff4a4a, #00ffcc); }
+        .game-area { position: relative; width: 100%; max-width: 600px; height: 60vh; background: rgba(17, 17, 25, 0.6); border-radius: 12px; border: 2px dashed rgba(0, 255, 204, 0.2); }
+        
+        #target-btn {
+            position: absolute; width: 60px; height: 60px; background: radial-gradient(circle, #00ffcc, #00b3ff);
+            border: none; border-radius: 50%; cursor: pointer; box-shadow: 0 0 20px #00ffcc; font-size: 1.5rem;
+            display: flex; align-items: center; justify-content: center; top: 50%; left: 50%; transform: translate(-50%, -50%);
+        }
+
+        /* EFEITO VISUAL: Texto flutuante de moedas ganhas */
+        .floating-text {
+            position: absolute; color: #00ffcc; font-weight: bold; font-size: 1.3rem;
+            text-shadow: 0 0 10px #00ffcc; pointer-events: none;
+            animation: floatUp 0.6s ease-out forwards;
+        }
+        @keyframes floatUp {
+            0% { opacity: 1; transform: translateY(0) scale(1); }
+            100% { opacity: 0; transform: translateY(-40px) scale(1.2); }
+        }
+
+        .back-btn { margin-top: 20px; padding: 10px 20px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.2); color: #fff; border-radius: 5px; cursor: pointer; text-decoration: none; font-size: 0.9rem; }
+        .back-btn:hover { background: rgba(255, 255, 255, 0.1); }
+    </style>
+</head>
+<body>
+
+<div class="game-header">
+        <div class="info-box">🤖 <span id="nome-jogador">Jogador</span></div>
+        <div class="info-box">🪙 Na Conta: <span id="moedas-jogador">0</span></div>
+        <div class="info-box">📦 No Cofre: <span id="moedas-cofre" style="color: #00b3ff;">0</span></div>
+        <div class="info-box">🔥 Combo: <span id="combo-score">0</span></div>
+    </div>
+
+    <div class="timer-container">
+        <div id="timer" class="timer-bar"></div>
+    </div>
+
+    <div class="game-area" id="game-area">
+        <button id="target-btn">⚡</button>
+    </div>
+
+    <button id="btn-start" style="margin-top: 15px; padding: 10px 20px; background: #00ffcc; border:none; font-weight:bold; cursor:pointer; border-radius:5px;">COMEÇAR JOGO</button>
+    <a href="index.html" id="btn-voltar" class="back-btn">⬅ Voltar e resgatar moedas</a>
+
+    <script src="sistema-jogo.js"></script>
+    <script src="jogo.js"></script>
+    <audio id="musica-global" src="audio/morningmood.mp3" loop></audio>
+
+</body>
+</html>

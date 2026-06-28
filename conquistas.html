@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robot Adventure - Conquistas</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body {
+            background: linear-gradient(135deg, #1e1e2f, #111119); color: #f5f5fa;
+            min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 20px;
+        }
+        .achievements-container {
+            width: 100%; max-width: 650px; background: rgba(30, 30, 47, 0.8);
+            padding: 25px; border-radius: 12px; border: 1px solid rgba(0, 255, 204, 0.2);
+            box-shadow: 0 0 15px rgba(0, 255, 204, 0.1);
+        }
+        h2 { text-align: center; color: #00ffcc; margin-bottom: 10px; }
+        .trophy-counter { text-align: center; font-size: 1.3rem; color: #ffcc00; font-weight: bold; margin-bottom: 25px; }
+        .grid-badges { display: flex; flex-direction: column; gap: 15px; }
+        .badge-card {
+            display: flex; align-items: center; gap: 20px; padding: 15px;
+            background: rgba(17, 17, 25, 0.6); border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.1); filter: grayscale(100%); opacity: 0.5; transition: all 0.3s;
+        }
+        .badge-card.unlocked { filter: grayscale(0%); opacity: 1; border-color: #00ffcc; box-shadow: 0 0 10px rgba(0, 255, 204, 0.2); }
+        .badge-icon { font-size: 3rem; }
+        .badge-info { flex: 1; }
+        .badge-title { font-weight: bold; font-size: 1.2rem; color: #fff; }
+        .badge-desc { color: #aaa; font-size: 0.9rem; margin-top: 4px; }
+        .badge-reward { font-size: 0.85rem; font-weight: bold; margin-top: 5px; color: #ffcc00; }
+        .badge-status { font-weight: bold; font-size: 0.85rem; text-transform: uppercase; }
+        .unlocked .badge-status { color: #00ffcc; }
+        .locked-text { color: #ff4a4a; }
+        .back-btn { margin-top: 25px; padding: 10px 20px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.2); color: #fff; border-radius: 5px; cursor: pointer; text-decoration: none; font-size: 0.9rem; }
+        .back-btn:hover { background: rgba(255, 255, 255, 0.1); }
+    </style>
+</head>
+<body>
+
+    <div class="achievements-container">
+        <h2>🏆 Sala de Conquistas</h2>
+        <div class="trophy-counter">🌟 Total de Troféus: <span id="total-trofeus">0</span></div>
+        
+        <div class="grid-badges">
+            <div class="badge-card" id="badge-combo">
+                <div class="badge-icon">⚡</div>
+                <div class="badge-info">
+                    <div class="badge-title">Hiper Sobrecarga</div>
+                    <div class="badge-desc">Alcança um combo de 15 ou mais cliques no jogo principal e resgata.</div>
+                    <div class="badge-reward">Prémio: +20 Troféus 🏆</div>
+                </div>
+                <div class="badge-status" id="status-combo"><span class="locked-text">Bloqueado</span></div>
+            </div>
+
+            <div class="badge-card" id="badge-rico">
+                <div class="badge-icon">💰</div>
+                <div class="badge-info">
+                    <div class="badge-title">Magnata do Ferro</div>
+                    <div class="badge-desc">Chega à marca de 1.000 moedas no teu saldo total.</div>
+                    <div class="badge-reward">Prémio: +50 Troféus 🏆</div>
+                </div>
+                <div class="badge-status" id="status-rico"><span class="locked-text">Bloqueado</span></div>
+            </div>
+        </div>
+    </div>
+
+    <a href="perfil.html" class="back-btn">⬅ Voltar ao Perfil</a>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const usuarioAtivo = sessionStorage.getItem("usuarioLogado");
+            if (!usuarioAtivo) return;
+
+            const dadosJogador = JSON.parse(localStorage.getItem("user_" + usuarioAtivo)) || {};
+            const trofeusGanhos = dadosJogador.conquistas || [];
+            
+            document.getElementById("total-trofeus").textContent = dadosJogador.trofeus || 0;
+
+            if (trofeusGanhos.includes("Hiper Sobrecarga")) {
+                document.getElementById("badge-combo").classList.add("unlocked");
+                document.getElementById("status-combo").innerHTML = "✅ Desbloqueado";
+            }
+            if (trofeusGanhos.includes("Magnata do Ferro")) {
+                document.getElementById("badge-rico").classList.add("unlocked");
+                document.getElementById("status-rico").innerHTML = "✅ Desbloqueado";
+            }
+        });
+    </script>
+
+    <audio id="musica-global" src="audio/morningmood.mp3" loop></audio>
+
+</body>
+</html>

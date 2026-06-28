@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robot Adventure - Rede de Amigos</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body {
+            background: linear-gradient(135deg, #1e1e2f, #111119); color: #f5f5fa;
+            min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 20px;
+        }
+        
+        .friends-container {
+            width: 100%; max-width: 600px; background: rgba(30, 30, 47, 0.8);
+            padding: 25px; border-radius: 12px; border: 1px solid rgba(0, 255, 204, 0.2);
+            box-shadow: 0 0 15px rgba(0, 255, 204, 0.1); display: flex; flex-direction: column; gap: 20px;
+        }
+
+        h2, h3 { color: #00ffcc; }
+        h2 { text-align: center; }
+
+        /* Pesquisa */
+        .search-box { display: flex; gap: 10px; }
+        .search-box input {
+            flex: 1; padding: 12px; background: rgba(17, 17, 25, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 6px; color: #fff; font-size: 1rem;
+        }
+        .search-box button {
+            padding: 12px 24px; background: linear-gradient(90deg, #00ffcc, #00b3ff);
+            border: none; border-radius: 6px; color: #111119; font-weight: bold; cursor: pointer;
+        }
+
+        /* Blocos de Listas */
+        .section-block {
+            background: rgba(17, 17, 25, 0.4); padding: 15px; border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .section-block h3 { font-size: 1.1rem; margin-bottom: 10px; display: flex; justify-content: space-between; }
+
+        .list-wrapper { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+
+        /* Linhas da lista */
+        .row-item {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 12px; background: rgba(17, 17, 25, 0.8); border-radius: 6px;
+        }
+        .item-info { display: flex; align-items: center; gap: 12px; }
+        .item-name { font-weight: bold; color: #fff; }
+
+        /* Botões */
+        .btn-action { padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 0.85rem; font-weight: bold; border: none; }
+        .btn-accept { background: #00ffcc; color: #111119; }
+        .btn-reject { background: rgba(255, 74, 74, 0.2); color: #ff4a4a; border: 1px solid #ff4a4a; }
+        .btn-view { background: #00b3ff; color: #fff; }
+        .btn-remove { background: none; color: #ff4a4a; border: 1px solid rgba(255,74,74,0.3); }
+
+        .btn-group { display: flex; gap: 6px; }
+
+        /* JANELA MODAL DO PERFIL */
+        .modal {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8); align-items: center; justify-content: center; z-index: 100;
+        }
+        .modal-content {
+            background: #1e1e2f; padding: 30px; border-radius: 12px; border: 2px solid #00ffcc;
+            text-align: center; width: 90%; max-width: 400px; position: relative;
+        }
+        .modal-avatar { font-size: 4rem; margin-bottom: 15px; filter: drop-shadow(0 0 10px #00ffcc); }
+        .close-modal { position: absolute; top: 10px; right: 15px; font-size: 1.5rem; cursor: pointer; color: #ff4a4a; }
+
+        .back-btn { margin-top: 25px; padding: 10px 20px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.2); color: #fff; border-radius: 5px; cursor: pointer; text-decoration: none; font-size: 0.9rem; }
+        .back-btn:hover { background: rgba(255, 255, 255, 0.1); }
+    </style>
+</head>
+<body>
+
+    <div class="friends-container">
+        <h2>👥 Rede de Amigos</h2>
+        
+<div class="search-box">
+    <input type="text" id="input-nome-amigo" placeholder="Nome do amigo...">
+    
+    <button onclick="window.enviarPedidoAmizade(document.getElementById('input-nome-amigo').value)">
+        Pedir Amizade
+    </button>
+</div>
+
+        <div class="section-block">
+            <h3>📩 Pedidos Recebidos (<span id="count-pedidos">0</span>)</h3>
+            <div id="requests-list" class="list-wrapper"></div>
+        </div>
+
+        <div class="section-block">
+            <h3>✅ Os Meus Amigos (<span id="count-amigos">0</span>)</h3>
+            <div id="friends-list" class="list-wrapper"></div>
+        </div>
+    </div>
+
+    <div id="profile-modal" class="modal">
+        <div class="modal-content">
+            <span id="close-modal-btn" class="close-modal">&times;</span>
+            <div class="modal-avatar" id="modal-avatar">🤖</div>
+            <h2 id="modal-name">Nome do Amigo</h2>
+            <p style="color: #aaa; margin: 10px 0 20px 0;">Perfil do Jogador</p>
+            <div style="background: rgba(0,0,0,0.3); padding: 15px; border-radius: 8px; text-align: left; display: flex; flex-direction: column; gap: 8px;">
+                <div style="font-size: 1.1rem;">🪙 Moedas: <span id="modal-coins" style="color: #00b3ff; font-weight: bold;">0</span></div>
+                <div style="font-size: 1.1rem;">🎒 Itens: <span id="modal-skins" style="color: #00ffcc;">Robô Básico</span></div>
+            </div>
+        </div>
+    </div>
+
+    <a href="index.html" class="back-btn">⬅ Voltar ao Menu</a>
+
+    <script src="sistema-jogo.js"></script>
+    <script type="module" src="amigos.js"></script>
+    <audio id="musica-global" src="audio/morningmood.mp3" loop></audio>
+
+</body>
+</html>

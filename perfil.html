@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil - Robot</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo-area">
+        <img src="images/logo.png.png" alt="Robot Logo" class="logo">
+        <h1>Robot</h1>
+    </div>
+
+<div class="moedas-container">
+    🪙 Moedas: <span id="moedas-jogador">0</span>
+</div>
+</header>
+
+<div class="profile-container">
+
+    <div class="profile-card">
+
+        <div class="avatar-section">
+            <img id="avatar-atual" src="images/imagemdeperfil.jpeg" class="avatar-img">
+        </div>
+
+        <div class="info-section">
+            <h2>Jogador: <span id="nome-jogador">A carregar...</span></h2>
+            <p>@Player01</p>
+
+            <h3>Nível 25</h3>
+
+            <div class="xp-bar">
+                <div class="xp-fill"></div>
+            </div>
+
+            <p>15,250 / 20,000 XP</p>
+
+            <p>Jogador focado e competitivo.</p>
+
+            <button class="edit-btn">Editar Perfil</button>
+        </div>
+
+        <div class="character-section">
+            <img src="images/character.png" class="character-img">
+        </div>
+
+    </div>
+
+    <div class="stats-row">
+
+        <div class="stat-box">
+            🏆
+            <p>Troféus</p>
+            <span id="perfil-trofeus">0</span>
+        </div>
+
+        <div class="stat-box">
+            ⭐
+            <p>Emblemas</p>
+            <span id="perfil-emblemas">0</span>
+        </div>
+
+        <div class="stat-box">
+            🎮
+            <h3>0</h3>
+            <p>Jogos</p>
+        </div>
+
+        <div class="stat-box">
+            👥
+            <p>Amigos</p>
+            <span id="perfil-amigos">0</span>
+        </div>
+
+    </div>
+
+    <div class="favorites">
+
+        <h2>Jogos Favoritos</h2>
+
+        <div class="games-grid">
+
+            <div class="game">
+                <img src="images/game1.png">
+                <p>Mega Obby</p>
+            </div>
+
+            <div class="game">
+                <img src="images/game2.png">
+                <p>Dragon Quest</p>
+            </div>
+
+            <div class="game">
+                <img src="images/game3.png">
+                <p>Super Soccer</p>
+            </div>
+
+            <div class="game">
+                <img src="images/game4.png">
+                <p>Zombie Survival</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="sidebar">
+
+    <a href="perfil.html">
+        <button class="menu-btn">👤</button>
+    </a>
+
+    <a href="shop.html">
+        <button class="menu-btn">🛒</button>
+    </a>
+
+    <a href=inventario.html">
+        <button class="menu-btn">🎒</button>
+    </a>
+
+    <a href="torneios.html">
+        <button class="menu-btn">🏆</button>
+    </a>
+
+    <a href="avatar.html">
+        <button class="menu-btn">👕</button>
+    </a>
+
+    <a href="configuracoes.html">
+        <button class="menu-btn">⚙️</button>
+    </a>
+
+
+</div>
+
+<script src="sistema-jogo.js"></script>
+<script type="module" src="perfil.js"></script>
+<audio id="musica-global" src="audio/morningmood.mp3" loop></audio>
+
+</body>
+</html>

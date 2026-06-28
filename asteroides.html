@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robot Adventure - Desvia dos Asteroides</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body {
+            background: linear-gradient(135deg, #1e1e2f, #111119); color: #f5f5fa;
+            min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px;
+        }
+        h2 { color: #00ffcc; margin-bottom: 10px; text-shadow: 0 0 10px rgba(0,255,204,0.3); }
+        .placar { font-size: 1.2rem; margin-bottom: 15px; color: #fff; }
+        
+        /* Área do Jogo */
+        #game-container {
+            width: 350px; height: 450px; background: #0b0b13; border: 2px solid #00b3ff;
+            border-radius: 10px; position: relative; overflow: hidden; box-shadow: 0 0 20px rgba(0, 179, 255, 0.2);
+        }
+        
+        /* Robô (Jogador) */
+        #player-robot {
+            width: 40px; height: 40px; background: #00ffcc; border-radius: 8px;
+            position: absolute; bottom: 10px; left: 155px; transition: left 0.1s ease-out;
+            box-shadow: 0 0 10px #00ffcc; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;
+        }
+
+        /* Asteroide */
+        .asteroide {
+            width: 35px; height: 35px; background: #ff4a4a; border-radius: 50%;
+            position: absolute; top: -40px; box-shadow: 0 0 10px #ff4a4a;
+            display: flex; align-items: center; justify-content: center; font-size: 1.3rem;
+        }
+
+        /* Controlos para Telemóvel */
+        .controls { display: flex; gap: 20px; margin-top: 20px; width: 350px; }
+        .btn-control {
+            flex: 1; padding: 15px; background: rgba(0, 179, 255, 0.2); border: 1px solid #00b3ff;
+            color: #fff; font-weight: bold; border-radius: 8px; font-size: 1.2rem; cursor: pointer; user-select: none;
+        }
+        .btn-control:active { background: #00b3ff; color: #111119; }
+
+        .btn-voltar { margin-top: 20px; color: #aaa; text-decoration: none; font-size: 0.9rem; }
+        .btn-voltar:hover { color: #fff; }
+    </style>
+</head>
+<body>
+
+    <h2>☄️ Desvio Espacial</h2>
+    <div class="placar">🪙 Moedas Ganhas: <span id="moedas-ganhas">0</span></div>
+
+    <div id="game-container">
+        <div id="player-robot">🤖</div>
+    </div>
+
+    <div class="controls">
+        <button class="btn-control" id="btn-esquerda">◀</button>
+        <button class="btn-control" id="btn-direita">▶</button>
+    </div>
+
+    <a href="index.html" class="btn-voltar">⬅ Voltar ao Menu</a>
+
+    <script src="sistema-jogo.js"></script>
+    <script src="asteroides.js"></script>
+    <audio id="musica-global" src="audio/morningmood.mp3" loop></audio>
+
+</body>
+</html>

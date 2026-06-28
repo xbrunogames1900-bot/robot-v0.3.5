@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loja - Robot</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo-area">
+        <img src="images/logo.png.png" class="logo">
+        <h1>Robot Shop</h1>
+    </div>
+
+<div class="moedas-container">
+    🪙 Saldo: <span id="moedas-jogador">0</span>
+</div>
+</header>
+
+<main class="shop-container">
+
+    <section class="shop-section">
+        <h2>🎨 Skins</h2>
+
+        <div class="shop-grid">
+
+            <div class="shop-card">
+                <img src="images/imagemrobogamer.jpeg">
+                <h3>Gamer Skin</h3>
+                <p>850 🪙</p>
+                <button class="btn-buy" data-id="Gamer Skin" data-preco="850">Comprar</button>
+            </div>
+
+            <div class="shop-card">
+    <img src="images/skin2.png">
+    <h3>Anime Girl Skin</h3>
+    <p style="color: #ff4a4a; font-weight: bold;">🔒 Bloqueado / Brevemente</p>
+    <button disabled style="background: rgba(255, 255, 255, 0.05); color: rgba(255, 255, 255, 0.3); cursor: not-allowed;">Indisponível</button>
+</div>
+
+        </div>
+    </section>
+
+    <section class="shop-section">
+        <h2>🎮 Games</h2>
+
+        <div class="shop-grid">
+
+            <div class="shop-card">
+                <img src="images/gamepremium.png">
+                <h3>Lucky Game</h3>
+                <p>0 🪙</p>
+                <button>Comprar</button>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="codes-area">
+
+        <div class="code-section" style="margin-top: 30px; background: rgba(17, 17, 25, 0.6); padding: 20px; border-radius: 10px; border: 1px dashed rgba(0, 255, 204, 0.3); text-align: center;">
+    <h3 style="color: #00ffcc; margin-bottom: 10px;">🎁 Tens um Código Promocional?</h3>
+    <div style="display: flex; gap: 10px; justify-content: center; max-width: 400px; margin: 0 auto;">
+        <input type="text" id="promo-code-input" placeholder="Insere o teu código aqui..." style="flex: 1; padding: 10px; background: rgba(30, 30, 47, 0.8); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 6px; color: #fff; font-size: 1rem; text-transform: uppercase;">
+        <button id="btn-redeem-code" style="padding: 10px 20px; background: #00ffcc; border: none; border-radius: 6px; color: #111119; font-weight: bold; cursor: pointer;">Resgatar</button>
+    </div>
+        </div>
+
+        <div class="code-box">
+            <h3>Código de Troféus</h3>
+
+            <input
+            type="text"
+            placeholder="Coloque o código aqui...">
+
+            <button>➜</button>
+        </div>
+    </section>
+
+</main>
+<!-- Menu lateral -->
+
+<div class="sidebar">
+
+    <a href="perfil.html">
+        <button class="menu-btn">👤</button>
+    </a>
+
+    <a href="shop.html">
+        <button class="menu-btn">🛒</button>
+    </a>
+
+    <a href=inventario.html">
+        <button class="menu-btn">🎒</button>
+    </a>
+
+    <a href="torneios.html">
+        <button class="menu-btn">🏆</button>
+    </a>
+
+    <a href="avatar.html">
+        <button class="menu-btn">👕</button>
+    </a>
+
+    <a href="configuracoes.html">
+        <button class="menu-btn">⚙️</button>
+    </a>
+
+</div>
+
+<script src="sistema-jogo.js"></script>
+<script src="shop.js"></script>
+<audio id="musica-global" src="audio/morningmood.mp3" loop></audio>
+
+</body>
+</html>
